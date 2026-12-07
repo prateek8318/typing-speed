@@ -1,21 +1,16 @@
-import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
+import Seo from '../components/Seo'
 
 export default function NotFound() {
   return (
-    <div className="flex flex-col items-center justify-center w-full min-h-[50vh] fade-in text-center font-mono">
-      <Helmet>
-        <title>404 // type.sys</title>
-      </Helmet>
-      
-      <div className="text-red-500 mb-4 text-sm">ERR_FILE_NOT_FOUND</div>
+    <div className="flex flex-col items-center justify-center w-full min-h-[50vh] fade-in text-center">
+      <Seo title="Page not found | TypingSpeedPro" description="This page does not exist." path="/404" noindex />
+
       <h1 className="text-8xl font-black text-slate-200 mb-6 tracking-tighter">404</h1>
-      <p className="text-slate-500 mb-8 max-w-md text-sm">
-        The requested resource could not be located in the current directory tree.
-      </p>
-      
-      <Link to="/" className="px-6 py-2 border border-slate-600 hover:border-slate-300 text-slate-400 hover:text-slate-200 text-xs transition-colors">
-        RETURN_HOME
+      <p className="text-slate-500 mb-8 max-w-md">This page could not be found. Try the typing speed test instead!</p>
+
+      <Link to="/" className="px-6 py-3 rounded-lg bg-primary-500 hover:bg-primary-600 text-slate-900 font-bold transition-colors">
+        Take the typing test
       </Link>
     </div>
   )

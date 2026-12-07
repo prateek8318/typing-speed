@@ -1,3 +1,5 @@
+import { Outlet } from 'react-router-dom'
+import type { RouteRecord } from 'vite-react-ssg'
 import Layout from './components/Layout'
 import Home from './pages/Home'
 import HindiTypingTest from './pages/HindiTypingTest'
@@ -13,12 +15,15 @@ import PrivacyPolicy from './pages/PrivacyPolicy'
 import Terms from './pages/Terms'
 import NotFound from './pages/NotFound'
 import Game from './pages/Game'
-import { Outlet } from 'react-router-dom'
 
-const routes = [
+const routes: RouteRecord[] = [
   {
     path: '/',
-    element: <Layout><Outlet /></Layout>,
+    element: (
+      <Layout>
+        <Outlet />
+      </Layout>
+    ),
     children: [
       { index: true, element: <Home /> },
       { path: 'hindi-typing-test', element: <HindiTypingTest /> },
@@ -33,9 +38,11 @@ const routes = [
       { path: 'game', element: <Game /> },
       { path: 'privacy-policy', element: <PrivacyPolicy /> },
       { path: 'terms', element: <Terms /> },
-      { path: '*', element: <NotFound /> }
-    ]
-  }
+      // prerendered as 404.html, which Vercel serves for unknown URLs
+      { path: '404', element: <NotFound /> },
+      { path: '*', element: <NotFound /> },
+    ],
+  },
 ]
 
 export default routes

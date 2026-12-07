@@ -9,7 +9,8 @@ export default {
     extend: {
       colors: {
         primary: {
-          500: '#e2b714', // Classic monkeytype yellow
+          500: '#e2b714',
+          600: '#c9a20f',
         },
         slate: {
           900: '#323437',
@@ -22,8 +23,9 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        mono: ['"Fira Code"', '"Roboto Mono"', 'monospace'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['"Fira Code"', '"Roboto Mono"', 'ui-monospace', 'monospace'],
+        hindi: ['"Noto Sans Devanagari"', 'Mangal', '"Nirmala UI"', 'sans-serif'],
       }
     },
   },

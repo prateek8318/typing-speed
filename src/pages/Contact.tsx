@@ -1,13 +1,15 @@
-import { Helmet } from 'react-helmet-async'
+import Seo from '../components/Seo'
 import { Mail, Send } from 'lucide-react'
 
 export default function Contact() {
   return (
     <div className="max-w-3xl mx-auto w-full fade-in">
-      <Helmet>
-        <title>Contact Us | Typing Speed Pro</title>
-        <meta name="description" content="Get in touch with the Typing Speed Pro team for support, feedback, or feature requests regarding our typing test platform." />
-      </Helmet>
+      <Seo
+        title="Contact Us | TypingSpeedPro"
+        description="Get in touch with the TypingSpeedPro team for support, feedback, or feature requests regarding our free typing test."
+        path="/contact"
+        breadcrumb="Contact"
+      />
       
       <div className="flex items-center space-x-3 mb-8">
         <Mail size={28} className="text-primary-500" />

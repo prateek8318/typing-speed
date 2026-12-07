@@ -1,0 +1,10 @@
+{
+  "name": "TypingSpeedPro – Typing Speed Test",
+  "short_name": "TypingSpeedPro",
+  "description": "Free online typing speed test in English and Hindi.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#323437",
+  "theme_color": "#323437",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

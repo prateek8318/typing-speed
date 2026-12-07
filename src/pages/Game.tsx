@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
+import Seo, { faqJsonLd } from '../components/Seo';
+import { Article, FaqList, RelatedTests, PageHeading } from '../components/Content';
 import { wordsData } from '../data/paragraphs';
 import { RotateCcw, Play, Activity } from 'lucide-react';
 
@@ -10,6 +12,12 @@ interface FallingWord {
   y: number;
   speed: number;
 }
+
+const gameFaqs = [
+  { q: 'Is this typing game free?', a: 'Yes, the typing game is completely free, works in any browser and needs no download or sign-up.' },
+  { q: 'Does a typing game improve typing speed?', a: 'Yes. Typing games train you to recognise words quickly and type them without looking at the keyboard, which directly improves your WPM.' },
+  { q: 'Is the typing game good for kids?', a: 'Yes. Easy mode uses short, simple words and slower falling speed, which is ideal for children learning to type.' },
+];
 
 export default function Game() {
   const [gameState, setGameState] = useState<'start' | 'playing' | 'gameover'>('start');
@@ -22,7 +30,7 @@ export default function Game() {
   const activeWordsRef = useRef(activeWords);
   activeWordsRef.current = activeWords;
 
-  const requestRef = useRef<number>();
+  const requestRef = useRef<number | undefined>(undefined);
   const lastSpawnTime = useRef<number>(0);
   const wordIdCounter = useRef<number>(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -130,12 +138,17 @@ export default function Game() {
   };
 
   return (
-    <div className="flex flex-col items-center w-full max-w-4xl mx-auto fade-in h-[75vh] relative overflow-hidden rounded-xl border border-slate-700 bg-slate-900">
-      <Helmet>
-        <title>Z-Type Clone - Typing Defense Game | Typing Speed Pro</title>
-        <meta name="description" content="Play our Z-Type inspired typing defense game. Type falling words quickly to defend your base and improve your typing speed in a fun way!" />
-        <meta name="keywords" content="typing game, z-type clone, type defense, fun typing test, keyboard game" />
-      </Helmet>
+    <div className="flex flex-col items-center w-full fade-in">
+      <Seo
+        title="Typing Game – Free Falling Words Typing Game Online | TypingSpeedPro"
+        description="Play a free online typing game: type the falling words before they reach the bottom. A fun way for kids and adults to practise typing and improve WPM."
+        path="/game"
+        breadcrumb="Typing Game"
+        keywords="typing game, typing games online, free typing game, falling words typing game, typing practice game, typing game for kids"
+        jsonLd={[faqJsonLd(gameFaqs)]}
+      />
+      <PageHeading title="Typing Game" subtitle="Type the falling words before they hit the ground. You have three lives — how long can you last?" />
+    <div className="flex flex-col items-center w-full max-w-4xl mx-auto h-[70vh] min-h-[420px] relative overflow-hidden rounded-xl border border-slate-700 bg-slate-900">
 
       {/* Header / HUD */}
       <div className="absolute top-0 left-0 w-full p-4 flex justify-between items-center z-20 border-b border-slate-800 bg-slate-900/90">
@@ -234,6 +247,25 @@ export default function Game() {
 
       {/* Bottom Danger Zone Indicator */}
       <div className="absolute bottom-0 left-0 w-full h-1 bg-red-500/20 z-0"></div>
+    </div>
+
+      <Article>
+        <section>
+          <h2>How to play the typing game</h2>
+          <ol>
+            <li>Pick a difficulty: easy (short words), medium or hard (long words, faster falling speed).</li>
+            <li>Words fall from the top of the screen. Type any word to destroy it — it highlights as you type.</li>
+            <li>Each destroyed word scores 10 points per letter.</li>
+            <li>If a word reaches the bottom you lose a life. Lose all three and the game is over.</li>
+          </ol>
+          <p>
+            Games are a great way to build typing speed without it feeling like practice. When you are warmed up, check your real
+            speed on the <Link to="/">typing speed test</Link>.
+          </p>
+        </section>
+        <FaqList faqs={gameFaqs} />
+        <RelatedTests current="/game" />
+      </Article>
     </div>
   );
 }
